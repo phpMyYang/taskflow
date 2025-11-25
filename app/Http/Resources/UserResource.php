@@ -13,7 +13,13 @@ class UserResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'email' => $this->email,
-            // Pwedeng magdagdag ng 'avatar' dito in the future
+            // I-check kung may pivot data at isama ito
+            'pivot' => $this->when($this->pivot, function () {
+                return [
+                    'role' => $this->pivot->role,
+                    'status' => $this->pivot->status,
+                ];
+            }),
         ];
     }
 }

@@ -21,11 +21,11 @@ class Project extends Model
         return $this->belongsTo(User::class, 'owner_id');
     }
 
-    // Relationship to Members (Many users via 'project_user' pivot table)
+    // Relationship to Members (Many-to-Many via Pivot)
     public function members()
     {
         return $this->belongsToMany(User::class, 'project_user')
-                    ->withPivot('role') // Include role data
+                    ->withPivot('role', 'status') // <--- IMPORTANTE: DAPAT NANDITO ANG 'status'
                     ->withTimestamps();
     }
 

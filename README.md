@@ -1,29 +1,33 @@
-# TaskFlow (Collaborative Kanban System) 🚀
+# TaskFlow Backend (API) 🚀
 
-**TaskFlow** is a modern, API-first backend for a Kanban-style project management application. Built with **Laravel 12**, it features secure authentication, real-time collaboration, and a robust drag-and-drop logic system using UUIDs.
+**TaskFlow** is a robust, API-first project management platform designed to streamline team collaboration using Kanban methodology. This repository contains the **Laravel 12** backend which handles authentication, real-time broadcasting, database management, and business logic.
 
-## ✨ Key Features
+---
 
--   **🔐 Secure Authentication:** API Token-based authentication using Laravel Sanctum.
--   **🆔 UUID System:** Uses Universally Unique Identifiers (UUID) for all primary keys to prevent ID enumeration attacks.
--   **📋 Workspace Management:** Create projects, invite team members via email, and manage roles (Admin/Member).
--   **📊 Automatic Board Setup:** Automatically generates standard Kanban columns ("To Do", "In Progress", "Done") upon project creation.
--   **🔄 Smart Task Movement:** Backend logic handles task reordering and board switching updates efficiently.
--   **📡 Real-Time Broadcasting:** Built-in Event Broadcasting (Laravel Reverb) to sync task movements across team members' screens instantly.
--   **🛡️ Automated Testing:** Includes a full suite of Feature Tests to ensure system stability.
-
-## 🛠️ Technical Stack
+## 🛠️ Tech Stack
 
 -   **Framework:** Laravel 12
 -   **Language:** PHP 8.2+
--   **Database:** MySQL / MariaDB
--   **API Security:** Laravel Sanctum
+-   **Database:** MySQL
+-   **Authentication:** Laravel Sanctum (API Tokens)
 -   **Real-Time Engine:** Laravel Reverb (WebSockets)
--   **Dependency Manager:** Composer
+-   **Mail Service:** PHPMailer (SMTP)
+-   **Testing:** PHPUnit
+
+---
+
+## ✨ Key Features
+
+-   **🔐 Secure Auth:** Registration, Login, Email Verification, and Password Reset.
+-   **🛡️ Role Management:** Project Owners vs. Members permission system.
+-   **📡 Real-Time Events:** Instant updates for task movement (Drag & Drop sync).
+-   **📊 Analytics API:** Endpoints for user productivity graphs and charts.
+-   **📝 Activity Logging:** Tracks creation, updates, and deletion of resources.
+-   **👥 Team Collaboration:** Email invitation system with signed URL validation.
+
+---
 
 ## ⚙️ Installation & Setup
-
-Follow these steps to set up the backend locally:
 
 ### 1. Prerequisites
 
@@ -31,22 +35,32 @@ Ensure you have the following installed:
 
 -   PHP >= 8.2
 -   Composer
--   MySQL (via XAMPP/Laragon/Docker)
+-   MySQL
 
 ### 2. Clone the Repository
 
 ```bash
 git clone [https://github.com/your-username/taskflow.git](https://github.com/your-username/taskflow.git)
 cd taskflow
+```
 
-# Install Dependencies :
+# Install Dependencies
+
+```bash
 composer install
+```
 
-# Configure Environment
-# Copy the example environment file and configure your database credentials:
+# Environment Configuration
+
+```bash
+#Copy the example environment file:
 cp .env.example .env
+```
 
-# Open .env and update your database settings:
+## Update your .env file with the following configurations:
+
+### Database:
+
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
@@ -54,78 +68,63 @@ DB_DATABASE=taskflow_db
 DB_USERNAME=root
 DB_PASSWORD=
 
-# Generate Application Key
-php artisan migrate
+### Application URL (For Email Links):
 
-# Run Migrations
-# Create the database tables:
-php artisan migrate
+APP_URL=[http://127.0.0.1:8000](http://127.0.0.1:8000)
+APP_FRONTEND_URL=http://localhost:5173
 
-# Start the Server
-php artisan serve
+### Email (SMTP for Invites & Verification):
 
-# 🧪 Running Tests
-# This project comes with automated feature tests for Authentication, Project Logic, and Task Movement.
-php artisan test
+MAIL_MAILER=smtp
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USERNAME=your-email@gmail.com
+SMTP_PASSWORD=your-app-password
+SMTP_ENCRYPTION=tls
+SMTP_FROM_ADDRESS="no-reply@taskflow.com"
 
-# 📚 API Documentation
-# Base URL: http://127.0.0.1:8000/api Headers Required: Accept: application/json
-Method,Endpoint,Description,Auth Required
-POST,/register,Register a new user account.,❌
-POST,/login,Log in and receive an API Token.,❌
-POST,/logout,Revoke current token.,✅
-GET,/user,Get authenticated user details.,✅
+### Google ReCAPTCHA (Backend):
 
-# 1. Login Body:
-{
-    "email": "user@example.com",
-    "password": "password"
-}
+RECAPTCHA_SECRET_KEY=your-google-recaptcha-secret-key
 
-# 2. Projects & Teams
-Method,Endpoint,Description,Auth Required
-GET,/projects,List projects where user is Owner or Member.,✅
-POST,/projects,Create a new project (Auto-creates boards).,✅
-GET,/projects/{id},"View project, boards, and tasks.",✅
-POST,/projects/{id}/invite,Invite a user by email.,✅
+### Key Generation & Storage Link
 
-# Create Project Body:
-{
-    "title": "New Web App",
-    "description": "Project description..."
-}
-
-# 3. Tasks & Kanban Logic
-Method,Endpoint,Description,Auth Required
-POST,/tasks,Create a new task card.,✅
-PUT,/tasks/{id}/move,Move task to new board or position.,✅
-DELETE,/tasks/{id},Soft delete a task.,✅
-
-# Create Task Body:
-{
-    "title": "Fix Login Bug",
-    "description": "Details here...",
-    "board_id": "uuid-of-the-board"
-}
-
-# Move Task (Drag & Drop) Body:
-{
-    "board_id": "uuid-of-destination-board",
-    "position": 0
-}
-# (Note: position: 0 places the task at the top of the column).
-
-# 📡 Real-Time Events (Broadcasting)
-# The backend broadcasts events to allow the frontend to update without refreshing.
-
--   **Channel Type:** Private Channel
--   **Channel Name:** project.{project_uuid}
--   **Event Name:** task.moved
--   **Payload:** Contains the updated task object and its new board_id.
-
-# To enable real-time logs locally, set BROADCAST_CONNECTION=log in .env. To use WebSockets, set BROADCAST_CONNECTION=reverb and start the server:
-php artisan reverb:start
-
-# 📄 License
-# This project is open-sourced software licensed under the MIT license.
+```bash
+php artisan key:generate
+php artisan storage:link
 ```
+
+### Database Migration
+
+```bash
+php artisan migrate
+```
+
+### Start the Server
+
+```bash
+php artisan serve
+```
+
+## The API will be accessible at http://127.0.0.1:8000.
+
+Method,Endpoint,Description,Access
+POST,/api/register,Register new user (sends verification email),Public
+POST,/api/login,Authenticate user & get token,Public
+GET,/api/projects,List all user projects,Auth
+POST,/api/projects,Create new project (Auto-creates boards),Auth
+PUT,/api/tasks/{id}/move,Move task (Drag & Drop logic),Auth
+POST,/api/projects/{id}/invite,Invite member via email,Owner Only
+GET,/api/profile/stats,Get user analytics data,Auth
+GET,/api/activity-logs,Get user history,Auth
+
+## 🧪 Testing
+
+```bash
+# Run the automated feature tests to ensure stability:
+php artisan test
+```
+
+### 📄 License
+
+This project is open-sourced software licensed under the MIT license.

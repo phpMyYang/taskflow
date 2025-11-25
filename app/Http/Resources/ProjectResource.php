@@ -13,9 +13,10 @@ class ProjectResource extends JsonResource
             'id' => $this->id,
             'title' => $this->title,
             'description' => $this->description,
-            'owner' => new UserResource($this->whenLoaded('owner')), // Single User
-            'members' => UserResource::collection($this->whenLoaded('members')), // Many Users
-            'boards' => BoardResource::collection($this->whenLoaded('boards')), // Nested Boards -> Tasks
+            'owner_id' => $this->owner_id,
+            'owner' => new UserResource($this->whenLoaded('owner')),
+            'members' => UserResource::collection($this->whenLoaded('members')),
+            'boards' => BoardResource::collection($this->whenLoaded('boards')),
             'created_at' => $this->created_at->toIso8601String(),
         ];
     }

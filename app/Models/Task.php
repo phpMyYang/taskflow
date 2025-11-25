@@ -14,10 +14,14 @@ class Task extends Model
         'description', 
         'due_date', 
         'position', 
-        'board_id'
+        'board_id', 
+        'completed_at' 
     ];
 
-    // Ang task ay kabilang sa isang board
+    protected $casts = [
+        'completed_at' => 'datetime', // Optional: Para automatic na Carbon object
+    ];
+
     public function board()
     {
         return $this->belongsTo(Board::class);

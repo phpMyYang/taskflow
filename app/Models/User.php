@@ -8,6 +8,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Casts\Attribute; 
+use Illuminate\Support\Facades\Storage; 
 
 class User extends Authenticatable
 {
@@ -23,7 +25,19 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'avatar',
     ];
+
+    // Idagdag ito para laging kasama ang avatar_url sa JSON response
+    protected $appends = ['avatar_url'];
+
+    // --- ACCESSOR: Automatic URL Generator ---
+    protected function avatarUrl(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->avatar ? asset('storage/' . $this->avatar) : null,
+        );
+    }
 
     /**
      * The attributes that should be hidden for serialization.

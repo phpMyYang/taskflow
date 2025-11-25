@@ -15,7 +15,9 @@ class TaskResource extends JsonResource
             'description' => $this->description,
             'position' => $this->position,
             'board_id' => $this->board_id,
-            'created_at' => $this->created_at->toIso8601String(), // Standard date format
+            'due_date' => $this->due_date,
+            'completed_at' => $this->completed_at, 
+            'created_at' => $this->created_at->toIso8601String(),
         ];
     }
 }
